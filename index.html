@@ -12,13 +12,31 @@
   <div id="progress" aria-hidden="true"></div>
 
   <main>
+    <div id="buddy">
+      <button id="girl" aria-label="Tap the star girl">
+        <svg viewBox="0 0 120 150" width="92" height="115" aria-hidden="true">
+          <path d="M28 52Q25 12 60 12T92 52L98 100Q82 108 76 90H44Q38 108 22 100Z" fill="#3b2146"/>
+          <path d="M42 90H78L92 132H28Z" fill="#7c3aed"/>
+          <path d="M45 96L24 112M75 96L96 112" stroke="#f2c4a8" stroke-width="8" stroke-linecap="round"/>
+          <path d="M50 132V145M70 132V145" stroke="#f2c4a8" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="60" cy="56" r="30" fill="#f2c4a8"/>
+          <path d="M30 52Q34 22 62 24Q86 26 90 52Q68 50 56 34Q48 48 30 52Z" fill="#3b2146"/>
+          <g class="eyes" fill="#2a1633"><circle cx="49" cy="60" r="4"/><circle cx="71" cy="60" r="4"/></g>
+          <circle cx="41" cy="69" r="5" fill="#f472b6" opacity=".5"/><circle cx="79" cy="69" r="5" fill="#f472b6" opacity=".5"/>
+          <path d="M52 71Q60 79 68 71" fill="none" stroke="#2a1633" stroke-width="3" stroke-linecap="round"/>
+          <path d="M82 20l4 9 9 1-7 6 2 10-8-5-8 5 2-10-7-6 9-1Z" fill="#fde047"/>
+          <path d="M60 104l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#fde68a"/>
+        </svg>
+      </button>
+      <p id="bubble" role="status">Hi! I'm your little star self. Tap me!</p>
+    </div>
     <section class="screen active">
       <p class="small">December 9, 2026 · The day your universe began</p>
       <div class="hero" aria-hidden="true">🌌</div>
       <h1>Hey, Xiela!</h1>
-      <p class="small">Xiela: a name that feels like the universe ✨</p>
-      <p>Somewhere between billions of stars, there is one small universe made only for you.<br>It has chaos, memories, and one thing I really want you to know.</p>
-      <button class="btn next">ENTER MY UNIVERSE 🚀</button>
+      <p class="small">Xiela: a little nickname, made only for you ✨</p>
+      <p>This is your day.<br>A small galaxy to make you laugh, breathe, and remember how wonderful you are.</p>
+      <button class="btn next">ENTER YOUR UNIVERSE 🚀</button>
     </section>
 
     <section class="screen">
@@ -29,18 +47,18 @@
         <div id="answers"></div>
         <p id="guard" role="status"></p>
       </div>
-      <button class="btn next hidden" id="gate-next">Rewind our story 🎬</button>
+      <button class="btn next hidden" id="gate-next">Watch your movie 🎬</button>
     </section>
 
     <section class="screen">
-      <h2>Now Showing: Us</h2>
+      <h2>Now Showing: Xiela</h2>
       <div class="cinema">
-        <p class="marquee">★ THE BEST PLOT TWIST ★</p>
+        <p class="marquee">★ A STORY STILL BEING WRITTEN ★</p>
         <dl>
-          <dt>Premiere</dt><dd>August 17, MEF. Two strangers did meet.</dd>
-          <dt>Genre</dt><dd>Strangers to lovers. Best plot twist ever.</dd>
-          <dt>Activities</dt><dd>Movie nights, series, calls, and conversations that made time disappear.</dd>
-          <dt>Rating</dt><dd>Some stories don't need a perfect ending to be unforgettable.<br>★★★★★</dd>
+          <dt>Starring</dt><dd>You, the one and only</dd>
+          <dt>Genre</dt><dd>Comedy, courage and a little magic</dd>
+          <dt>Plot</dt><dd>A girl keeps growing, even on the days she doesn't notice it.</dd>
+          <dt>Rating</dt><dd>No stars are enough ✨</dd>
         </dl>
       </div>
       <button class="btn next">Intermission: your presents 🎁</button>
@@ -52,7 +70,7 @@
       <div class="gifts">
         <button class="gift" data-msg="💐 Out of all the stars in the universe, you were never just one more. You're the kind of light people remember, even from far away.">🎁<span>Box 1</span></button>
         <button class="gift" data-msg="🤡 Breaking news: aliens visited Earth, saw Xiela eating grapes with spices, and left immediately. She still says it tastes good. 🍇🌶️">🎁<span>Box 2</span></button>
-        <button class="gift" data-msg="🌟 A wish: on the days you feel small, I hope you remember you're named like something endless. And I hope someone reminds you, gently, that you matter.">🎁<span>Box 3</span></button>
+        <button class="gift" data-msg="🌟 A wish: may you be gentle with yourself, brave with your dreams, and surrounded by people who make you feel at home.">🎁<span>Box 3</span></button>
       </div>
       <div id="gift-msgs" role="status"></div>
       <button class="btn next hidden" id="gift-next">Ask the universe 🔮</button>
@@ -65,7 +83,15 @@
         <p id="fortune" role="status">Your new year is written somewhere up there. Dare to look?</p>
         <button class="btn" id="spin">Read my stars</button>
       </div>
-      <button class="btn next hidden" id="fortune-next">I smell space cake 🎂</button>
+      <button class="btn next hidden" id="fortune-next">Go catch some stars ⭐</button>
+    </section>
+
+    <section class="screen">
+      <h2>Catch Your Stars</h2>
+      <p>Tap all 6 stars. Each one holds something about you.</p>
+      <div id="field"></div>
+      <p id="star-msg" role="status">0 / 6 caught</p>
+      <button class="btn next hidden" id="stars-next">Time for cake 🎂</button>
     </section>
 
     <section class="screen">
@@ -85,7 +111,6 @@
       <article class="letter">
         <p>Xiela,</p>
         <p>If you're reading this, you survived birthday security, three suspicious boxes and a machine that thinks it knows your future. I'm very proud of you.</p>
-        <p>Now the serious part. On August 17, MEF introduced me to someone I didn't know would become part of my story.</p>
         <p>I'm grateful for the movie nights, the series, the calls, and the conversations. Some looked like ordinary moments then. They don't feel ordinary to me now.</p>
         <p>Things don't always turn out exactly how we imagined, but that doesn't make the good moments any less real. They happened, and I'm glad they happened with you.</p>
         <p>I hope this new year is kind to you. I hope you find people who appreciate you, reasons to laugh until you can't breathe, and the kind of happiness that doesn't need a reason.</p>
@@ -94,6 +119,7 @@
       </article>
       <button class="btn" id="restart">Visit your universe again 🌌</button>
     </section>
+    <button class="btn" id="hug">Send a hug 🤗</button>
   </main>
 
   <script src="script.js"></script>

@@ -225,3 +225,17 @@ body::before {
   .burst, .shooting { display: none; }
   .candle.out .flame { opacity: 0; }
 }
+
+/* Star girl and game */
+#buddy { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 10px; }
+#girl { background: none; border: 0; padding: 0; cursor: pointer; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 14px #c4b5fd); }
+#girl.jump svg { animation: jump .7s; }
+.eyes { transform-origin: 60px 60px; animation: blinkeyes 4s infinite; }
+#bubble { background: #f1ebff; color: #2a1659; border-radius: 18px 18px 18px 4px; padding: 10px 14px; max-width: 220px; margin: 0; font-weight: bold; }
+#hug { display: block; margin: 26px auto 0; font-size: .9rem; padding: 10px 18px; }
+#field { position: relative; height: 220px; }
+.target { position: absolute; width: 28%; background: none; border: 0; font-size: 2.8rem; cursor: pointer; animation: drift 2.4s ease-in-out infinite alternate; }
+.target:disabled { opacity: .15; }
+@keyframes jump { 40% { transform: translateY(-26px) rotate(-8deg); } 70% { transform: translateY(0) rotate(6deg); } }
+@keyframes blinkeyes { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes drift { from { transform: translate(-6px, -10px) rotate(-12deg); } to { transform: translate(8px, 12px) rotate(14deg); } }

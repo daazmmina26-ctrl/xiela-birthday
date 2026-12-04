@@ -5,6 +5,7 @@ let current = 0;
 function show(i) {
   screens[current].classList.remove("active");
   current = i;
+  say(lines[i]);
   screens[i].classList.add("active");
   $("#progress").style.width = (i / (screens.length - 1)) * 100 + "%";
   window.scrollTo(0, 0);
@@ -93,7 +94,7 @@ const fortunes = [
   "You will fall asleep next to a very loud snorer. The universe sends you earplugs and extra patience. 🚀",
   "What is meant to bloom in you is not late. It's just taking its time.",
   "Something beautiful is travelling toward you, like light from a faraway star.",
-  "You made ordinary nights worth remembering.",
+  "The world is softer in places because you're in it.",
 ];
 let last = -1;
 $("#spin").addEventListener("click", () => {
@@ -171,3 +172,61 @@ setInterval(() => {
   s.addEventListener("animationend", () => s.remove());
   $("#sky").appendChild(s);
 }, 3500);
+
+/* The star girl */
+const lines = [
+  "Hi! I'm your little star self. Tap me!",
+  "Psst... you're definitely on the guest list.",
+  "Popcorn ready? It's all about you.",
+  "Open them! I can't wait!",
+  "Let's ask the stars...",
+  "Make a wish, birthday girl!",
+  "Read this one slowly. ♡",
+];
+lines.splice(5, 0, "Jump and catch them!");
+const cheers = [
+  "Happy birthday to YOU! 🎉",
+  "You're doing great. Really.",
+  "Drink some water, superstar. 💧",
+  "That smile suits you.",
+  "Boop! Now make a wish.",
+];
+let cheer = 0;
+function say(text) { $("#bubble").textContent = text; }
+function jump() {
+  const g = $("#girl");
+  g.classList.remove("jump");
+  void g.offsetWidth;
+  g.classList.add("jump");
+}
+$("#girl").addEventListener("click", () => { say(cheers[cheer++ % cheers.length]); jump(); });
+$("#hug").addEventListener("click", () => {
+  say("Hug received. Warm and safe. 🤗");
+  jump();
+  for (let i = 0; i < 12; i++) setTimeout(() => drop("💜"), i * 80);
+});
+
+/* Catch your stars */
+const gifts6 = ["You are brave.", "You are funny.", "You are enough.", "You are growing.", "You deserve peace.", "You shine your own way."];
+let caught = 0;
+gifts6.forEach((words, i) => {
+  const s = document.createElement("button");
+  s.className = "target";
+  s.textContent = "⭐";
+  s.setAttribute("aria-label", "Catch star " + (i + 1));
+  s.style.left = (i % 3) * 34 + 4 + "%";
+  s.style.top = Math.floor(i / 3) * 45 + 10 + "%";
+  s.style.animationDelay = i * -0.6 + "s";
+  s.onclick = () => {
+    s.disabled = true;
+    caught++;
+    $("#star-msg").textContent = "✨ " + words + " (" + caught + " / 6)";
+    jump();
+    if (caught === 6) {
+      $("#stars-next").classList.remove("hidden");
+      say("You caught them all!");
+      party();
+    }
+  };
+  $("#field").appendChild(s);
+});
