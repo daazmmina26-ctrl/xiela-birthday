@@ -145,3 +145,5 @@ body::before {
   animation: twinkle 3s ease-in-out infinite alternate;
 }
 @keyframes twinkle { from { opacity: .35; } }
+.letter p:nth-child(7) { animation-delay: 5.8s; }
+.letter p:nth-child(8) { animation-delay: 6.8s; }

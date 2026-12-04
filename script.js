@@ -33,9 +33,9 @@ setInterval(() => { if (current < screens.length - 1 && !document.hidden) drop()
 
 /* Birthday security: [question, answers, index of the right one (-1 = any)] */
 const quiz = [
-  ["Are you Xiela?", ["Yes, obviously", "No"], 0],
-  ["Where do you belong?", ["Among the stars", "In a boring spreadsheet"], 0],
-  ["How much cake do you deserve?", ["One slice", "The whole cake"], -1],
+  ["Are you the one and only Xiela?", ["Obviously. There is no sequel", "No, just a random alien"], 0],
+  ["Where does someone like you belong?", ["Among the stars", "In a boring spreadsheet"], 0],
+  ["How much happiness do you deserve?", ["A polite amount", "The whole galaxy"], -1],
 ];
 let q = 0;
 
@@ -49,18 +49,18 @@ function ask() {
     b.textContent = label;
     b.onclick = () => {
       if (right !== -1 && i !== right) {
-        $("#guard").textContent = "🚓 Suspicious answer! The space police are watching.";
+        $("#guard").textContent = "🚓 Suspicious! The space police are watching you.";
         b.style.transform = `translate(${Math.random() * 60 - 30}px, ${Math.random() * 30}px) rotate(${Math.random() * 30 - 15}deg)`;
         return;
       }
       q++;
       if (q < quiz.length) {
-        $("#guard").textContent = "✅ Accepted. Suspiciously well done.";
+        $("#guard").textContent = "✅ Correct. Hmm, very Xiela of you.";
         ask();
       } else {
         $("#question").textContent = "ACCESS GRANTED 🎉";
         $("#answers").innerHTML = "";
-        $("#guard").textContent = "Identity confirmed: 100% birthday person.";
+        $("#guard").textContent = "Identity confirmed. The stars have been waiting for you.";
         $("#gate-next").classList.remove("hidden");
         party();
       }
@@ -89,19 +89,19 @@ gifts.forEach((g) =>
 
 /* Fortune machine */
 const fortunes = [
-  "A great series will find you. You will say 'just one more episode'. You will lie.",
-  "An exciting opportunity is on its way. Wear something that makes you feel brave.",
-  "The planets agree: dessert is in your near future. Accept your destiny.",
-  "You will laugh so hard that no sound comes out.",
-  "People who truly appreciate you are heading your way.",
-  "You will win an argument. Possibly against a vending machine.",
-  "Something you've been hoping for will take a happy step closer.",
+  "You will say 'I'm going to sleep early'. The universe laughed. So did your phone.",
+  "A great series will find you. You will say 'just one episode'. Liar.",
+  "You will open the fridge three times expecting new food to appear. Stay strong.",
+  "You will laugh so hard that no sound comes out, just a dying seal.",
+  "People who truly appreciate you are on their way. Some are bringing snacks.",
+  "One day this year you'll look around and realise you're genuinely happy.",
+  "Something you thought you lost, your spark, will shine even brighter.",
 ];
 let last = -1;
 $("#spin").addEventListener("click", () => {
   $("#spin").disabled = true;
   $("#orb").classList.add("spinning");
-  $("#fortune").textContent = "Consulting the stars...";
+  $("#fortune").textContent = "Waking up the stars...";
   setTimeout(() => {
     let i;
     do { i = Math.floor(Math.random() * fortunes.length); } while (i === last);
@@ -109,7 +109,7 @@ $("#spin").addEventListener("click", () => {
     $("#fortune").textContent = fortunes[i];
     $("#orb").classList.remove("spinning");
     $("#spin").disabled = false;
-    $("#spin").textContent = "Another one!";
+    $("#spin").textContent = "Tell me more!";
     $("#fortune-next").classList.remove("hidden");
   }, 1200);
 });
@@ -129,7 +129,7 @@ function lightCandles() {
       c.disabled = true;
       c.querySelector(".flame").textContent = "💨";
       if (--lit === 0) {
-        $("#cake-hint").textContent = "Wish sent! 🌠";
+        $("#cake-hint").textContent = "Wish sent. The universe heard you. 🌠";
         $("#cake-next").classList.remove("hidden");
         party();
       }
