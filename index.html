@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>The Xiela Birthday Quest 🌌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <main>
+    <section class="screen active">
+      <p class="small">December 9, 2026 · A little website made with care</p>
+      <div class="hero" aria-hidden="true">🌌</div>
+      <h1>Hey, Xiela!</h1>
+      <p class="small">A name that feels like the universe ✨</p>
+      <p>Your birthday quest awaits.<br>A little bit of chaos, a little bit of sweetness, and an unreasonable amount of stars.</p>
+      <button class="btn next">LET'S GET THIS PARTY STARTED</button>
+    </section>
+
+    <section class="screen">
+      <h2>🚨 Birthday Security 🚨</h2>
+      <p>Before entering, we must confirm your identity.</p>
+      <div class="card">
+        <p id="question"></p>
+        <div id="answers"></div>
+        <p id="guard" role="status"></p>
+      </div>
+      <button class="btn next hidden" id="gate-next">Enter the cinema 🎬</button>
+    </section>
+
+    <section class="screen">
+      <h2>Now Showing</h2>
+      <div class="cinema">
+        <p class="marquee">★ AN UNEXPECTED FRIENDSHIP ★</p>
+        <dl>
+          <dt>Premiere</dt><dd>August 17, through MEF</dd>
+          <dt>Genre</dt><dd>Unexpected friendship.</dd>
+          <dt>Activities</dt><dd>Movies, series, calls and conversations.</dd>
+          <dt>Rating</dt><dd>A collection of moments worth remembering.<br>★★★★★</dd>
+        </dl>
+      </div>
+      <button class="btn next">Intermission: presents! 🎁</button>
+    </section>
+
+    <section class="screen">
+      <h2>Mystery Gift Boxes</h2>
+      <p>Open all three. No shaking.</p>
+      <div class="gifts">
+        <button class="gift" data-msg="💐 A compliment: you make ordinary moments more fun just by being in them.">🎁<span>Box 1</span></button>
+        <button class="gift" data-msg="🤡 A joke: how do you organise a party in space? You planet.">🎁<span>Box 2</span></button>
+        <button class="gift" data-msg="🌟 A wish: may this year bring you good news, soft days and loud laughs.">🎁<span>Box 3</span></button>
+      </div>
+      <div id="gift-msgs" role="status"></div>
+      <button class="btn next hidden" id="gift-next">Consult the machine 🔮</button>
+    </section>
+
+    <section class="screen">
+      <h2>The Fortune Machine</h2>
+      <div class="machine">
+        <div id="orb" aria-hidden="true">🔮</div>
+        <p id="fortune" role="status">Press the button to see your new year.</p>
+        <button class="btn" id="spin">Predict my future</button>
+      </div>
+      <button class="btn next hidden" id="fortune-next">I smell cake 🎂</button>
+    </section>
+
+    <section class="screen">
+      <h2>Make a Wish</h2>
+      <p id="cake-hint">Tap each flame to blow it out.</p>
+      <div class="cake">
+        <div id="candles"></div>
+        <div class="layer top">⭐ 🪐 ⭐</div>
+        <div class="layer bottom">HAPPY BIRTHDAY XIELA</div>
+      </div>
+      <button class="btn next hidden" id="cake-next">Open your letter 💌</button>
+    </section>
+
+    <section class="screen">
+      <article class="letter">
+        <p>Xiela,</p>
+        <p>I hope this little corner of the internet made you laugh at least a few times. You deserve a birthday filled with the kind of happiness that doesn't need a reason.</p>
+        <p>I'm grateful for the memories we've shared, the movie nights, the conversations and the unexpected little moments that became part of our story.</p>
+        <p>Things don't always turn out exactly how we imagined, but that doesn't make the good moments any less real.</p>
+        <p>I hope this new chapter brings you beautiful experiences, exciting opportunities, people who appreciate you and countless reasons to smile.</p>
+        <p>Happy birthday, Xiela. Keep being wonderfully, unapologetically yourself. ♡</p>
+      </article>
+      <button class="btn" id="restart">Play again 🌌</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
