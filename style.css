@@ -147,3 +147,81 @@ body::before {
 @keyframes twinkle { from { opacity: .35; } }
 .letter p:nth-child(7) { animation-delay: 5.8s; }
 .letter p:nth-child(8) { animation-delay: 6.8s; }
+
+/* Glowing buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(110deg, #7c3aed, #db2777, #2563eb, #7c3aed);
+  background-size: 300% 100%;
+  animation: flow 5s linear infinite, glow 2s ease-in-out infinite alternate;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, #ffffff77, transparent);
+  transform: skewX(-20deg);
+  animation: shine 2.8s infinite;
+}
+.btn:active { transform: scale(.94); }
+.btn:disabled { opacity: .6; }
+
+/* Screens slide in piece by piece */
+.screen.active > :not(.letter):not(.btn) { animation: rise .7s both; }
+.screen.active > :nth-child(2) { animation-delay: .15s; }
+.screen.active > :nth-child(3) { animation-delay: .3s; }
+
+.gift.open { animation: unwrap .7s; }
+#orb { filter: drop-shadow(0 0 22px #a78bfa); }
+
+/* Cake */
+.cake { animation: float 3s ease-in-out infinite; filter: drop-shadow(0 0 28px #a78bfa88); }
+.candle { padding: 0 8px; }
+.stick { height: 46px; border-radius: 4px; }
+.flame {
+  width: 18px;
+  height: 28px;
+  margin: 8px auto 2px;
+  border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+  background: radial-gradient(circle at 50% 75%, white 10%, #fde047 35%, #fb923c 65%, #ef4444);
+  box-shadow: 0 0 18px 8px #fbbf2488;
+  transform-origin: bottom;
+  animation: flicker .35s infinite alternate;
+}
+.candle.out .flame {
+  background: #cbd5e1;
+  box-shadow: none;
+  filter: blur(4px);
+  animation: smoke 1.4s forwards;
+}
+.layer { position: relative; letter-spacing: 1px; }
+.top { margin: 0 60px; background: linear-gradient(#8b5cf6, #5b21b6); }
+.middle { margin: 0 30px; background: linear-gradient(#db2777, #831843); border-top: 10px solid #fbcfe8; color: #fde68a; }
+.bottom { background: linear-gradient(#4f46e5, #1e1b6e); }
+.plate { height: 12px; margin: 0 -10px; border-radius: 50%; background: #e9e4ff; box-shadow: 0 6px 20px #c4b5fd; }
+
+.burst { position: fixed; color: #fde68a; animation: burst .8s ease-out forwards; }
+.shooting {
+  position: absolute;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 1.2s ease-in forwards;
+}
+
+@keyframes flow { to { background-position: 300% 0; } }
+@keyframes glow { from { box-shadow: 0 0 8px #8b5cf6; } to { box-shadow: 0 0 24px #d946ef; } }
+@keyframes shine { 60%, 100% { left: 130%; } }
+@keyframes unwrap { 30% { transform: scale(1.3) rotate(-12deg); } 60% { transform: scale(.9) rotate(10deg); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes smoke { to { transform: translateY(-34px) scale(1.6); opacity: 0; } }
+@keyframes burst { from { transform: translate(-50%, -50%); } to { transform: translate(var(--x), var(--y)) scale(.3); opacity: 0; } }
+@keyframes shoot { from { transform: rotate(-35deg) translateX(0); } to { transform: rotate(-35deg) translateX(-320px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .burst, .shooting { display: none; }
+  .candle.out .flame { opacity: 0; }
+}

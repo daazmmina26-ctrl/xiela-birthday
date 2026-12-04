@@ -96,6 +96,11 @@ const fortunes = [
   "People who truly appreciate you are on their way. Some are bringing snacks.",
   "One day this year you'll look around and realise you're genuinely happy.",
   "Something you thought you lost, your spark, will shine even brighter.",
+  "You will say 'I'm not hungry', then eat everything. The stars saw that.",
+  "This year you'll send a voice message so long it becomes a podcast.",
+  "You will argue that you're not dramatic. Very dramatically.",
+  "A day is coming when your heart feels light again.",
+  "You will become the person little you would be so proud of.",
 ];
 let last = -1;
 $("#spin").addEventListener("click", () => {
@@ -124,10 +129,10 @@ function lightCandles() {
     const c = document.createElement("button");
     c.className = "candle";
     c.setAttribute("aria-label", "Blow out candle " + (i + 1));
-    c.innerHTML = '<span class="flame">🔥</span><span class="stick"></span>';
+    c.innerHTML = '<span class="flame"></span><span class="stick"></span>';
     c.onclick = () => {
       c.disabled = true;
-      c.querySelector(".flame").textContent = "💨";
+      c.classList.add("out");
       if (--lit === 0) {
         $("#cake-hint").textContent = "Wish sent. The universe heard you. 🌠";
         $("#cake-next").classList.remove("hidden");
@@ -141,3 +146,35 @@ lightCandles();
 
 /* Restart */
 $("#restart").addEventListener("click", () => location.reload());
+
+/* Sparkle burst on every tap */
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  const box = button.getBoundingClientRect();
+  const x = e.clientX || box.left + box.width / 2;
+  const y = e.clientY || box.top + box.height / 2;
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement("span");
+    s.className = "burst";
+    s.textContent = ["✦", "✧", "⭐", "💫"][i % 4];
+    s.style.left = x + "px";
+    s.style.top = y + "px";
+    const angle = (i / 10) * Math.PI * 2;
+    s.style.setProperty("--x", Math.cos(angle) * 70 + "px");
+    s.style.setProperty("--y", Math.sin(angle) * 70 + "px");
+    s.addEventListener("animationend", () => s.remove());
+    $("#sky").appendChild(s);
+  }
+});
+
+/* Shooting stars */
+setInterval(() => {
+  if (document.hidden) return;
+  const s = document.createElement("span");
+  s.className = "shooting";
+  s.style.top = Math.random() * 40 + "%";
+  s.style.left = 40 + Math.random() * 60 + "%";
+  s.addEventListener("animationend", () => s.remove());
+  $("#sky").appendChild(s);
+}, 3500);
