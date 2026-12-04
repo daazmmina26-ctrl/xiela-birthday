@@ -89,18 +89,11 @@ gifts.forEach((g) =>
 
 /* Fortune machine */
 const fortunes = [
-  "You will say 'I'm going to sleep early'. The universe laughed. So did your phone.",
-  "A great series will find you. You will say 'just one episode'. Liar.",
-  "You will open the fridge three times expecting new food to appear. Stay strong.",
-  "You will laugh so hard that no sound comes out, just a dying seal.",
-  "People who truly appreciate you are on their way. Some are bringing snacks.",
-  "One day this year you'll look around and realise you're genuinely happy.",
-  "Something you thought you lost, your spark, will shine even brighter.",
-  "You will say 'I'm not hungry', then eat everything. The stars saw that.",
-  "This year you'll send a voice message so long it becomes a podcast.",
-  "You will argue that you're not dramatic. Very dramatically.",
-  "A day is coming when your heart feels light again.",
-  "You will become the person little you would be so proud of.",
+  "The stars see you at the next party: you can't handle your drink, so you're promoted to official friend-watcher. 🥤👀",
+  "You will fall asleep next to a very loud snorer. The universe sends you earplugs and extra patience. 🚀",
+  "What is meant to bloom in you is not late. It's just taking its time.",
+  "Something beautiful is travelling toward you, like light from a faraway star.",
+  "You made ordinary nights worth remembering.",
 ];
 let last = -1;
 $("#spin").addEventListener("click", () => {
